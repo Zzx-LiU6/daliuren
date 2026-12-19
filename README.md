@@ -95,7 +95,3 @@ cd daliuren
 ├── style.css   # 样式
 └── app.js      # 完整逻辑
 ```
-
-## 📄 License
-
-MIT
