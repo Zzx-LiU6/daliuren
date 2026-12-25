@@ -68,6 +68,10 @@ body {
     background: rgba(88, 166, 255, 0.06);
     color: #58a6ff;
 }
+.btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
 .btn-success {
     background: #238636;
     border-color: #238636;
@@ -263,7 +267,7 @@ textarea#outputText:focus {
 }
 .platform-grid-inline .btn {
     flex: 1;
-    min-width: 70px;
+    min-width: max-content;
     text-align: center;
     padding: 8px 12px;
     background: #0d1117;
@@ -320,11 +324,37 @@ textarea#outputText:focus {
     flex-wrap: wrap;
     gap: 8px;
 }
+.dependency-status {
+    text-align: center;
+}
+.time-rules,
+.result-time-context {
+    font-size: 13px;
+    color: #8b949e;
+    line-height: 1.6;
+}
+.time-rules {
+    margin-top: 12px;
+}
+.footer-credit {
+    margin-top: 8px;
+    font-size: 11px;
+}
+.footer-credit span {
+    color: #58a6ff;
+    font-weight: 600;
+}
 .loading-tip {
     color: #58a6ff;
     font-size: 13px;
     text-align: center;
     padding: 10px;
+}
+.loading-tip[data-state="ready"] {
+    color: #3fb950;
+}
+.loading-tip[data-state="failed"] {
+    color: #f0883e;
 }
 .mt-8 {
     margin-top: 8px;
