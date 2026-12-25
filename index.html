@@ -23,11 +23,18 @@
             <div class="card-title">📅 选择时间</div>
             <div class="card-sub">选择问事日期和时间，或点击「现在」恢复当前时间。</div>
             <div class="input-row">
-                <input type="datetime-local" id="datetimeInput" />
+                <input type="datetime-local" id="datetimeInput" aria-label="占时" aria-describedby="timeRules" min="0001-01-01T00:00" max="9999-12-31T23:59" />
                 <button class="btn btn-secondary" id="nowBtn">📌 现在</button>
-                <button class="btn btn-primary" id="paiPanBtn">🪷 排盘</button>
+                <button class="btn btn-primary" id="paiPanBtn" disabled>🪷 排盘</button>
             </div>
-            <div id="loadingStatus" class="loading-tip">⏳ 正在加载排盘库...</div>
+            <div class="time-rules" id="timeRules">
+                <div>浏览器本地时间 · <span id="localTimezone"></span></div>
+                <div>日柱按晚子时（23:00）换日。月将按排盘库的交节日期切换，未细分到交节时刻。</div>
+            </div>
+            <div class="dependency-status">
+                <div id="loadingStatus" class="loading-tip" role="status">⏳ 正在加载排盘库...</div>
+                <button class="btn btn-secondary hidden" id="retryLibraryBtn">重新加载页面并重试</button>
+            </div>
         </div>
 
         <!-- ===== 结果区 ===== -->
@@ -45,6 +52,8 @@
 
                 <!-- 时间显示 -->
                 <span class="text-muted" id="displayDate" style="font-size:13px;display:block;margin-bottom:6px;"></span>
+
+                <div class="text-muted result-time-context" id="displayTimeContext"></div>
 
                 <!-- 课式结果（默认显示） -->
                 <div id="viewResultContent">
@@ -131,7 +140,7 @@
 
                 <div class="copy-area">
                     <div class="copy-row">
-                        <button class="btn btn-primary" id="copyBtn">📋 复制</button>
+                        <button class="btn btn-primary" id="copyBtn" disabled>📋 复制</button>
                     </div>
                     <div class="platform-grid-inline" id="platformInline">
                         <div class="hint">✅ 已复制！选择 AI 平台解读：</div>
@@ -146,11 +155,12 @@
 
         <div style="text-align:center;padding:16px 0 6px;border-top:1px solid #30363d;margin-top:8px;font-size:12px;color:#5a4f42;">
             🪷 大六壬排盘 · 基于 liuren-ts-lib · 数据仅用于参考
+            <div class="footer-credit">Made by <span>LiU</span></div>
         </div>
     </div>
 
     <!-- ===== Toast ===== -->
-    <div class="toast" id="toast"></div>
+    <div class="toast" id="toast" role="status"></div>
 
     <script type="module" src="app.js"></script>
 </body>
